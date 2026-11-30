@@ -188,6 +188,12 @@ ZZ = logspace(-15,0,500)';
 err = norm(r(ZZ)-sqrt(ZZ),inf);
 pass(42) = err < 1e-8;
 
+% gh-2497
+f=[0 0 0 0 1];
+z=[1 2 3 4 5];
+r = aaa(f, z);
+pass(43) = r(z) == f;
+
 warning('on', 'AAA:Froissart');
 
 end
