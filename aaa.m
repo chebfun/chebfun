@@ -159,7 +159,8 @@ for m = 1:mmax
         end
 
         if doscale == 1 % ill-cond; diag scaling to improve conditioning (due to Fei Xue)            
-            colvecA = vecnorm(A(J,:))';           
+            colvecA = vecnorm(A(J,:))';
+            colvecA(colvecA==0)=1;
             [~, S, V] = svd(A(J,:)./colvecA.', 0);
             s = diag(S);           
 
