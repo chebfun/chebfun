@@ -204,9 +204,9 @@ if ( norm( R2f - PiR2f ) > tol || norm(left_bc)> tol || norm(right_bc) > tol )
         A(3:4,jj) = feval(basis(:,jj),dom([1,length(dom)])');
     end
     b = [ feval( R1( R2f ), dom([1,length(dom)])') ; left_bc ; right_bc];
-    warning('off','all')
+    warnstate = warning('off', 'all');
     z = basis*(A\b);
-    warning('on','all');
+    warning(warnstate);
     % g is now in the space Wn = {v in L_2: R1(v) in V_{n,0} }:
     g = Pi( R2f - R2( L(z) ) );
 else
