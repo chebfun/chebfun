@@ -17,9 +17,12 @@ pass(1)  = norm(sum(f) - exact1) < tol;
 pass(2)  = norm(sum(f, [1]) - exact1) < tol;
 
 exact2 = chebfun2(@(x,z) 3*x.^2 - 15*z + 102, [dom(1:2), dom(5:6)]);
+tol
+norm(sum(f, [2]) - exact2)
 pass(3)  = norm(sum(f, [2]) - exact2) < tol;
 
 exact3 = chebfun2(@(x,y) 4*x.^2 + 16*y - 140, dom(1:4));
+norm(sum(f, [3]) - exact3)
 pass(4)  = norm(sum(f, [3]) - exact3) < tol;
 
 % Make sure there is no bug when f has no x coordinate and we integrate
