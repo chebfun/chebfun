@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: FSFAP
-# Copyright 2024 by The University of Oxford and The Chebfun Developers.
+# Copyright 2024-2026 by The University of Oxford and The Chebfun Developers.
 # See http://www.chebfun.org/ for Chebfun information.
 #
 # Copying and distribution of this file, with or without modification,
@@ -28,5 +28,5 @@ jobs:
           check_hidden: true
           # list of files/dirs to skip
           skip: ""
-          # eventually, errors might be better if you'd like the CI to fail
-          only_warn: 1
+          # if preferred, it could be FYI rather than failing
+          only_warn: 0

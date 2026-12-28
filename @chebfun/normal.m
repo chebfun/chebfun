@@ -1,9 +1,9 @@
 function n = normal(c, unit)
 %NORMAL   Normal to a complex-valued CHEBFUN.
 %   N = NORMAL(C) returns the normal vector to the curve C as a CHEBFUN with two
-%   columns. The vector has the same magntiude as the curve's tangent vector.
+%   columns. The vector has the same magnitude as the curve's tangent vector.
 %
-%   N = NORMAL(C, 'unit') returns the unit normal vector to the curve C. 
+%   N = NORMAL(C, 'unit') returns the unit normal vector to the curve C.
 
 % Copyright 2017 by The University of Oxford and The Chebfun Developers.
 % See http://www.chebfun.org/ for Chebfun information.
