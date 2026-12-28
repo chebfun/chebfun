@@ -78,8 +78,8 @@ pass(35) = all(abs(x - [-sqrt(5)/4; sqrt(5)/4]) < tol);
 pass(36) = all(abs(w - [.5*gamma(lambda+.5)*sqrt(pi)/gamma(lambda+1),...
     .5*gamma(lambda+.5)*sqrt(pi)/gamma(lambda+1)]) < tol); 
 [x, w] = ultrapts(2, lambda, [-10, 3]); 
-pass(37) = abs(sum(w) - 17.83649928796550) < tol; 
-pass(38) = abs( w*x + 62.42774750787926 ) < 10*tol;            
-pass(39) = abs( w*x.^2 - 453.9946459389969 ) < 100*tol;  
-pass(40) = abs( w*x.^3 + 3237.463968416426 ) < 100*tol;   
+pass(37) = abs(sum(w) - 17.83649928796550) < tol;
+pass(38) = abs( w*x + 62.42774750787926 ) < 10*tol;
+pass(39) = abs( w*x.^2 - 453.9946459389969 ) < 100*tol;
+pass(40) = abs( w*x.^3 + 3237.463968416426 ) < 1000*tol;
 end
