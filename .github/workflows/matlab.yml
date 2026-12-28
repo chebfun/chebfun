@@ -79,6 +79,54 @@ jobs:
         with:
           command: addpath('.'); results = chebtest; assert(all([results{:,3}] > 0))
 
+  r2025b-matlab-chebtest:
+    name: R2025b Matlab chebtest
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+      - name: Install MATLAB
+        uses: matlab-actions/setup-matlab@v3
+        with:
+          release: R2025b
+          products: Optimization_Toolbox
+      - name: Run commands
+        uses: matlab-actions/run-command@v3
+        with:
+          command: addpath('.'); results = chebtest; assert(all([results{:,3}] > 0))
+
+  r2026a-matlab-chebtest:
+    name: R2026a Matlab chebtest
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+      - name: Install MATLAB
+        uses: matlab-actions/setup-matlab@v3
+        with:
+          release: R2026a
+          products: Optimization_Toolbox
+      - name: Run commands
+        uses: matlab-actions/run-command@v3
+        with:
+          command: addpath('.'); results = chebtest; assert(all([results{:,3}] > 0))
+
+  r2026b-matlab-chebtest:
+    name: R2026b Matlab chebtest
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+      - name: Install MATLAB
+        uses: matlab-actions/setup-matlab@v3
+        with:
+          release: R2026b
+          products: Optimization_Toolbox
+      - name: Run commands
+        uses: matlab-actions/run-command@v3
+        with:
+          command: addpath('.'); results = chebtest; assert(all([results{:,3}] > 0))
+
  # This job tracks the latest Matlab
   latest-matlab-chebtest:
     name: Latest Matlab chebtest
