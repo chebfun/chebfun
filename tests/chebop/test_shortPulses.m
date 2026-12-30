@@ -3,8 +3,8 @@ function pass = test_shortPulses(~)
 % from CHEBOP. See #1512.
 
 % Set up a simple linear IVP chebop
-t = chebfun('t',[0 2]);
-L = chebop(@(t) diff(t) + t,[0 2], 1, []);
+t = chebfun('t', [0 2]);
+L = chebop(@(t) diff(t) + t, [0 2], 1, []);
 
 % No pulse reference solution:
 uNoPulse = L\0;

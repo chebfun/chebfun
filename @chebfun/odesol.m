@@ -91,14 +91,11 @@ p.techPrefs.happinessCheck = checker;
 p.techPrefs.sampleTest = 0;
 p.splitPrefs.splitMaxLength = 20000;
 
-% Need to sort the domain D, since if we solve a final value problem, it will
+% Need to sort the domain D, since if we solved a final value problem, it will
 % have been flipped.
 [dom, idx] = sort(dom);
-
-% If we flipped the domain, we also need to flip devalFun:
-if ( idx(1) > idx(2) )
-    devalFun = fliplr(devalFun);
-end
+% (Note the original code also called `devalFun = fliplr(devalFun)` which seems
+% to be an identity on Matlab and an error on Octave.  Issue #2506).
 
 % The output from DEVAL, based on what the ODE solvers return, is always
 % vectorized, so we can turn the vectorcheck off. Before constructing the
