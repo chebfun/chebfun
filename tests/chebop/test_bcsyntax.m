@@ -21,7 +21,7 @@ N.bc = @(u) u(0)-1;
 
 pass = true;
 
-warning(warnState)
+warning(warnState);
 
 end
 

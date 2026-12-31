@@ -158,14 +158,14 @@ nsvals = 2 + 2*k-abs(nulA);
 
 % Call linop/eigs using sigma = 0 since we are assuming L is an unbounded
 % differential operator
-% warning('off','all') % turn warnings off
+% warnstate = warning('off', 'all');  % turn warnings off
 if ( strcmp(bcType,'periodic') )
     prefs.discretization = @trigcolloc;
 else
     prefs.discretization = @chebcolloc2;
 end
 [ Q, D ] = eigs( superA, nsvals, 0, prefs, 'rayleigh' );
-% warning('on','all') % turn warnings back on
+% warning(warnstate);  % turn warnings back on
 
 % make sure singular values are real
 if ( any(imag(diag(D)) ~= 0) )

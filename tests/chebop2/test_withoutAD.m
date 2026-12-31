@@ -8,8 +8,7 @@ end
 tol = 100*pref.cheb2Prefs.chebfun2eps;
 
 
-state = warning;
-warning('off','all')
+warnstate = warning('off', 'all');
 
 % Try Helmoltz:
 N = chebop2;
@@ -50,5 +49,5 @@ x = linspace(-1,1,1000);
 A = abs(u(xx,yy) - exact(xx,yy));
 pass(2) = ( max( A(:) ) < tol ); 
 
-warning(state);
+warning(warnstate);
 end
