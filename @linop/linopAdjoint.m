@@ -175,7 +175,7 @@ for ii = 1:ncols
             if ( norm(acheb) == 0 && dor == 0 )
                 acur = '+0*';
             elseif ( norm(acheb) == 0 && dor > 0 )
-                acur = [];
+                acur = "";
             elseif ( length(acheb) == 1 && acheb(0) == 1 )
                 acur = '+';
             elseif ( length(acheb) == 1 && acheb(0) == -1 )
