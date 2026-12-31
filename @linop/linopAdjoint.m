@@ -164,7 +164,7 @@ for ii = 1:ncols
         end
 
         % Set Bop:
-        Bop = [];
+        Bop = '';
         astr = ['a', int2str(ii), int2str(jj)];
         for k = 0:dor
             
@@ -175,7 +175,7 @@ for ii = 1:ncols
             if ( norm(acheb) == 0 && dor == 0 )
                 acur = '+0*';
             elseif ( norm(acheb) == 0 && dor > 0 )
-                acur = [];
+                acur = "";
             elseif ( length(acheb) == 1 && acheb(0) == 1 )
                 acur = '+';
             elseif ( length(acheb) == 1 && acheb(0) == -1 )
@@ -463,7 +463,7 @@ end
 % convert each row of Bstar into a string regardless of starTypes
 nbcs = size(Bstar, 1);
 nin = size(Bstar, 2)/2;
-Bstg = cell(nbcs, 1);
+Bstg = repmat({''}, nbcs, 1);
 for ii = 1:nbcs
     % choose list of diffnames
     if ( starTypes(ii) == 2 )
