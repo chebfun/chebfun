@@ -1078,8 +1078,8 @@ if ( numel(var) == 0 )
     error('CHEBFUN:SPHEREFUN:constructor:str2op:parse', ...
        'Input string has no variable: try using an anonymous function instead.');
 elseif ( numel(var) == 1 )
-    % Treat as a complex variable:
-    op = str2func(['@(' real(var{1}) + 1i*imag(var{1}) ')' op]);
+    % Treat single input as a complex variable:
+    op = str2func(['@(' var{1} ')' op]);
 elseif ( numel(depvar) == 2 )
     op = str2func(['@(' var{1} ',' var{2} ')' op]);
 elseif ( numel(depvar) == 3 )
