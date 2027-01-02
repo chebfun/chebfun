@@ -155,9 +155,13 @@ f = spherefun(pi + exp(2));
 h = spherefun(@(l,t) pi + exp(2));
 pass(31) = norm(f - h, inf) == 0;
 
-% even if the constant is a string (?)
-f = spherefun('pi + exp(2)');
-pass(32) = norm(g - h, inf) == 0;
+% In theory we could support constant-expression-in-a-string (like chebfun)
+try
+    f = spherefun('pi + exp(2)');
+catch ME
+    pass(32) = strcmp(ME.identifier,'CHEBFUN:SPHEREFUN:constructor:str2op:parse');
+end
+
 
 end
 

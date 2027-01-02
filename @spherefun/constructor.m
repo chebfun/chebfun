@@ -1075,17 +1075,8 @@ function op = str2op( op )
 
 depvar = symvar( op );
 if ( numel(depvar) == 0 )
-    % numeric constant
-    if ( ~is_octave() && ~verLessThan('matlab', '9.12') )
-        op = str2num(op, 'Evaluation', 'restricted');
-    else
-        % Octave / older MATLAB: no restricted mode available.
-        op = str2num(op); %#ok<ST2NM> % STR2DOUBLE doesn't support str2double('pi')
-    end
-    if ( isempty(op) )
-        error('CHEBFUN:SPHEREFUN:str2op:parse', ...
-           'Could not parse a number from string input.');
-    end
+    error('CHEBFUN:SPHEREFUN:constructor:str2op:parse', ...
+       'Input string has no variable: try using an anonymous function instead.');
 elseif ( numel(depvar) == 1 )
     % Treat as a complex variable:
     op = str2func(['@(' real(depvar{1}) + 1i*imag(depvar{1}) ')' op]);
