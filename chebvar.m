@@ -68,5 +68,5 @@ if ( numel(depVar) ~= 1 )
     error('CHEBFUN:chebvar:indepVars', ...
         'Incorrect number of independent variables in string input.');
 end
-op = eval(['@(' depVar{:} ')', op]);
+op = str2func(['@(' depVar{:} ')', op]);
 end

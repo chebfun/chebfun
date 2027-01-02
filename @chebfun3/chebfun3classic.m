@@ -933,22 +933,22 @@ warning('CHEBFUN:CHEBFUN3:constructor:vectorize',...
 end
 %%
 function op = str2op(op)
-% OP = STR2OP(OP), finds independent variables in a string and returns an 
+% OP = STR2OP(OP), finds independent variables in a string and returns an
 % op handle than can be evaluated.
 
 vars = symvar(op);        % Independent variables
 numVars = numel(vars);
 if ( numVars == 0 )
     op = @(x,y,z) eval (op);
-    
+
 elseif ( numVars == 1 )
-    op = eval(['@(' vars{1} ', myVarBeta, myVarGamma)' op]);
-    
+    op = str2func(['@(' vars{1} ', myVarBeta, myVarGamma)' op]);
+
 elseif ( numVars == 2 )
-    op = eval(['@(' vars{1} ',' vars{2} ', myVarGamma)' op]);
+    op = str2func(['@(' vars{1} ',' vars{2} ', myVarGamma)' op]);
 
 elseif ( numVars == 3 )
-    op = eval(['@(' vars{1} ',' vars{2} ',' vars{3} ')' op]);
+    op = str2func(['@(' vars{1} ',' vars{2} ',' vars{3} ')' op]);
 
 else
     error('CHEBFUN:CHEBFUN3:constructor:str2op:depvars', ...

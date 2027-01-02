@@ -418,27 +418,21 @@ end
 %% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 function op = str2op( op )
-% OP = STR2OP(OP), finds the dependent variables in a string and returns an op
-% handle than can be evaluated.
+% OP = STR2OP(OP), finds the independent variables in a string and returns a
+% function handle than can be evaluated.
 
-depvar = symvar( op );
-if ( numel(depvar) > 2)
-    error('CHEBFUN:CHEBFUN2:constructor:str2op:depvars', ...
-        'Too many dependent variables in string input.');
-elseif ( numel(depvar) == 1 )
-    % Treat as a complex variable:
-    op = eval(['@(' real(depvar{1}) + 1i*imag(depvar{1}) ')' op]);
-
-elseif ( numel(depvar) == 2 ) 
-
-    op = eval(['@(' depvar{1} ',' depvar{2} ')' op]);
-
-elseif ( isempty( depvar ) ) 
-    
+var = symvar(op);
+if ( isempty(var) )
+    % Note this cannot handle 'pi', c.f., chebfun
     op = @(x,y) str2double(op) + 0*x;
-    
-else 
-    error('CHEBFUN2:STR2OP','Function as string has too many independent variables.');
+elseif ( numel(var) == 1 )
+    % Treat single input as a complex variable:
+    op = str2func(['@(' var{1} ')' op]);
+elseif ( numel(var) == 2 )
+    op = str2func(['@(' var{1} ',' var{2} ')' op]);
+else
+    error('CHEBFUN:CHEBFUN2:constructor:str2op:vars', ...
+        'Too many variables in string input.');
 end
 
 end

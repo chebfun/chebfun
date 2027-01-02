@@ -299,7 +299,7 @@ if ( numel(vars) > 3)
     error('CHEBFUN:CHEBFUN3T:constructor:str2op:depvars', ...
         'Too many independent variables in string input.');
 else
-    op = eval(['@(' vars{1} ',' vars{2} ',' vars{3} ')' op]);
+    op = str2func(['@(' vars{1} ',' vars{2} ',' vars{3} ')' op]);
 end
 
 end

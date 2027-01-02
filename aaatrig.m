@@ -608,15 +608,23 @@ end % End of AAATRIG_AUTOZ().
 
 function op = str2op(op)
     % Convert string inputs to either numeric format or function_handles.
-    sop = str2num(op);
-    if ( ~isempty(sop) )
-        op = sop;
-    else
-        depVar = symvar(op);
-        if ( numel(depVar) ~= 1 )
-            error('CHEBFUN:CHEBFUN:str2op:indepvars', ...
-             'Incorrect number of independent variables in string input.');
+    depVar = symvar(op);
+    if ( numel(depVar) == 0)
+        if ( ~is_octave() && ~verLessThan('matlab', '9.12') )
+            op = str2num(op, Evaluation='restricted');
+        else
+            % Octave / older MATLAB: no restricted mode available.
+            op = str2num(op) %#ok<ST2NM> % STR2DOUBLE doesn't support str2double('pi')
         end
-        op = eval(['@(' depVar{:} ')', op]);
+        if ( isempty(op) )
+            error('CHEBFUN:aaatrig:str2op:parse', ...
+                'Could not parse a number from string input.');
+        end
+    elseif (numel(depVar) == 1)
+        op = str2func(['@(' depVar{:} ')', op]);
+    else
+        error('CHEBFUN:aaatrig:str2op:indepvars', ...
+            'Incorrect number of independent variables in string input.');
     end
+
 end % End of STR2OP().

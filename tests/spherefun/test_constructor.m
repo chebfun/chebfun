@@ -141,7 +141,7 @@ try
     f = spherefun('x.*y.*z.*w');
     pass(29) = false;
 catch ME
-    pass(29) = strcmp(ME.identifier,'CHEBFUN:SPHEREFUN:constructor:str2op:depvars');
+    pass(29) = strcmp(ME.identifier,'CHEBFUN:SPHEREFUN:constructor:str2op:vars');
 end
 
 % Construction from zeros matrix should maintain a zeros coefficient
@@ -149,6 +149,19 @@ end
 f = spherefun(zeros(5,4));
 [n,m] = length(f);
 pass(30) = (m == 5) && (n == 4);
+
+% spherefun from a constant same as function handle
+f = spherefun(pi + exp(2));
+h = spherefun(@(l,t) pi + exp(2));
+pass(31) = norm(f - h, inf) == 0;
+
+% In theory we could support constant-expression-in-a-string (like chebfun)
+try
+    f = spherefun('pi + exp(2)');
+catch ME
+    pass(32) = strcmp(ME.identifier,'CHEBFUN:SPHEREFUN:constructor:str2op:parse');
+end
+
 
 end
 

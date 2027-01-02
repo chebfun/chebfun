@@ -1030,12 +1030,12 @@ if ( numel(depvar) > 2)
     error('CHEBFUN:DISKFUN:constructor:str2op:depvars', ...
         'Too many dependent variables in string input.');
 elseif ( numel(depvar) == 1 )
-    % Treat as a complex variable:
-    op = eval(['@(' real(depvar{1}) + 1i*imag(depvar{1}) ')' op]);
+    % Treat single input as a complex variable:
+    op = str2func(['@(' depvar{1} ')' op])
 elseif ( numel(depvar) == 2 )
-    op = eval(['@(' depvar{1} ',' depvar{2} ')' op]);
+    op = str2func(['@(' depvar{1} ',' depvar{2} ')' op]);
 else
-    op = eval(['@(' depvar{1} ',' depvar{2} ',' depvar{3} ')' op]);
+    op = str2func(['@(' depvar{1} ',' depvar{2} ',' depvar{3} ')' op]);
 end
 
 end

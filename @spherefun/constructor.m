@@ -1070,20 +1070,23 @@ end
 %% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 function op = str2op( op )
-% OP = STR2OP(OP), finds the dependent variables in a string and returns an op
-% handle than can be evaluated.
+% OP = STR2OP(OP), finds the independent variables in a string and returns a
+% function handle than can be evaluated.
 
-depvar = symvar( op );
-if ( numel(depvar) > 3)
-    error('CHEBFUN:SPHEREFUN:constructor:str2op:depvars', ...
-        'Too many dependent variables in string input.');
-elseif ( numel(depvar) == 1 )
-    % Treat as a complex variable:
-    op = eval(['@(' real(depvar{1}) + 1i*imag(depvar{1}) ')' op]);
-elseif ( numel(depvar) == 2 )
-    op = eval(['@(' depvar{1} ',' depvar{2} ')' op]);
+var = symvar( op );
+if ( numel(var) == 0 )
+    error('CHEBFUN:SPHEREFUN:constructor:str2op:parse', ...
+       'Input string has no variable: try using an anonymous function instead.');
+elseif ( numel(var) == 1 )
+    % Treat single input as a complex variable:
+    op = str2func(['@(' var{1} ')' op]);
+elseif ( numel(var) == 2 )
+    op = str2func(['@(' var{1} ',' var{2} ')' op]);
+elseif ( numel(var) == 3 )
+    op = str2func(['@(' var{1} ',' var{2} ',' var{3} ')' op]);
 else
-    op = eval(['@(' depvar{1} ',' depvar{2} ',' depvar{3} ')' op]);
+    error('CHEBFUN:SPHEREFUN:constructor:str2op:vars', ...
+        'Too many variables in string input.');
 end
 
 end
