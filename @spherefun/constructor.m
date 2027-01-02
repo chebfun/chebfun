@@ -1080,9 +1080,9 @@ if ( numel(var) == 0 )
 elseif ( numel(var) == 1 )
     % Treat single input as a complex variable:
     op = str2func(['@(' var{1} ')' op]);
-elseif ( numel(depvar) == 2 )
+elseif ( numel(var) == 2 )
     op = str2func(['@(' var{1} ',' var{2} ')' op]);
-elseif ( numel(depvar) == 3 )
+elseif ( numel(var) == 3 )
     op = str2func(['@(' var{1} ',' var{2} ',' var{3} ')' op]);
 else
     error('CHEBFUN:SPHEREFUN:constructor:str2op:vars', ...
