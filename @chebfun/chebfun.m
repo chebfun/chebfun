@@ -455,7 +455,7 @@ function op = str2op(op)
     depVar = symvar(op);
     if ( numel(depVar) == 0)
         if ( ~is_octave() && ~verLessThan('matlab', '9.12') )
-            op = eval(op, 'Evaluation', 'restricted');
+            op = str2num(op, Evaluation='restricted');
         else
             % Octave / older MATLAB: no restricted mode available.
             op = str2num(op); %#ok<ST2NM> % STR2DOUBLE doesn't support str2double('pi')
