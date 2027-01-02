@@ -141,7 +141,7 @@ try
     f = spherefun('x.*y.*z.*w');
     pass(29) = false;
 catch ME
-    pass(29) = strcmp(ME.identifier,'CHEBFUN:SPHEREFUN:constructor:str2op:depvars');
+    pass(29) = strcmp(ME.identifier,'CHEBFUN:SPHEREFUN:constructor:str2op:vars');
 end
 
 % Construction from zeros matrix should maintain a zeros coefficient
