@@ -461,7 +461,7 @@ function op = str2op(op)
             error('CHEBFUN:CHEBFUN:str2op:indepvars', ...
                 'Incorrect number of independent variables in string input.');
         end
-        op = eval(['@(' depVar{:} ')', op]);
+        op = str2func(['@(' depVar{:} ')', op]);
     end
 end
 
