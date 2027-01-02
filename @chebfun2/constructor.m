@@ -423,7 +423,7 @@ function op = str2op( op )
 
 var = symvar(op);
 if ( isempty(var) )
-    # Note this cannot handle 'pi', c.f., chebfun
+    % Note this cannot handle 'pi', c.f., chebfun
     op = @(x,y) str2double(op) + 0*x;
 elseif ( numel(var) == 1 )
     % Treat single input as a complex variable:
