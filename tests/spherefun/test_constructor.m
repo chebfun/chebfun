@@ -150,6 +150,15 @@ f = spherefun(zeros(5,4));
 [n,m] = length(f);
 pass(30) = (m == 5) && (n == 4);
 
+% spherefun from a constant same as function handle
+f = spherefun(pi + exp(2));
+h = spherefun(@(l,t) pi + exp(2));
+pass(31) = norm(f - h, inf) == 0;
+
+% even if the constant is a string (?)
+f = spherefun('pi + exp(2)');
+pass(32) = norm(g - h, inf) == 0;
+
 end
 
 function f = redefine_function_handle(f)

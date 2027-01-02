@@ -1074,16 +1074,28 @@ function op = str2op( op )
 % handle than can be evaluated.
 
 depvar = symvar( op );
-if ( numel(depvar) > 3)
-    error('CHEBFUN:SPHEREFUN:constructor:str2op:depvars', ...
-        'Too many dependent variables in string input.');
+if ( numel(depvar) == 0 )
+    % numeric constant
+    if ( ~is_octave() && ~verLessThan('matlab', '9.12') )
+        op = str2num(op, 'Evaluation', 'restricted');
+    else
+        % Octave / older MATLAB: no restricted mode available.
+        op = str2num(op); %#ok<ST2NM> % STR2DOUBLE doesn't support str2double('pi')
+    end
+    if ( isempty(op) )
+        error('CHEBFUN:SPHEREFUN:str2op:parse', ...
+           'Could not parse a number from string input.');
+    end
 elseif ( numel(depvar) == 1 )
     % Treat as a complex variable:
     op = str2func(['@(' real(depvar{1}) + 1i*imag(depvar{1}) ')' op]);
 elseif ( numel(depvar) == 2 )
     op = str2func(['@(' depvar{1} ',' depvar{2} ')' op]);
-else
+elseif ( numel(depvar) == 3 )
     op = str2func(['@(' depvar{1} ',' depvar{2} ',' depvar{3} ')' op]);
+else
+    error('CHEBFUN:SPHEREFUN:constructor:str2op:depvars', ...
+        'Too many dependent variables in string input.');
 end
 
 end
