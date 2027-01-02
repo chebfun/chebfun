@@ -425,9 +425,9 @@ var = symvar(op);
 if ( isempty(var) )
     # Note this cannot handle 'pi', c.f., chebfun
     op = @(x,y) str2double(op) + 0*x;
-else ( numel(var) == 1 )
+elseif ( numel(var) == 1 )
     % Treat single input as a complex variable:
-    op = str2func(['@(' var{1} ')' op])
+    op = str2func(['@(' var{1} ')' op]);
 elseif ( numel(var) == 2 )
     op = str2func(['@(' var{1} ',' var{2} ')' op]);
 else
